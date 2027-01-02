@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaSkill: нужен ли собственный отдел продаж</title>
+  <meta name="description" content="Интерактивный отчёт: поток обращений, воронка, загрузка смены и расчёт штата собственного отдела продаж.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' rx='2' fill='%23ffb72b'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="brand">NovaSkill <span>Отдел продаж, июнь–август 2026</span></p>
+      <div class="hero-grid">
+        <div>
+          <h1>Переходить к своей команде: 12&nbsp;менеджеров, 8&nbsp;в&nbsp;смене</h1>
+          <p class="lead">Часов у подрядчика хватает, но первого касания клиент ждёт 8&nbsp;ч&nbsp;40&nbsp;мин. Свой отдел того же размера даст контроль над вечерними сменами и очередью. Подрядчика стоит оставить на дни запусков.</p>
+          <button class="button" type="button" data-open-plan>Показать рекомендацию</button>
+        </div>
+        <figure class="day">
+          <p class="day-title"><strong>64&nbsp;%</strong> контактов приходят за&nbsp;4&nbsp;часа, с&nbsp;18:30 до&nbsp;22:30</p>
+          <div class="day-bars" id="day-bars" role="img" aria-label="Распределение контактов по суткам: 64 % приходят с 18:30 до 22:30, остальные 36 % за прочие 20 часов"></div>
+          <div class="day-axis" aria-hidden="true"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+          <figcaption>Внутри вечера и остальных суток показано среднее: почасовой разбивки в данных нет.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap" aria-labelledby="flow-title">
+      <div class="section-head">
+        <h2 id="flow-title">За лето поток вырос почти вдвое</h2>
+        <fieldset class="switch" id="period">
+          <legend>Период</legend>
+          <label><input type="radio" name="period" value="june"><span>Июнь</span></label>
+          <label><input type="radio" name="period" value="july"><span>Июль</span></label>
+          <label><input type="radio" name="period" value="august" checked><span>Август</span></label>
+        </fieldset>
+      </div>
+      <dl class="kpis" aria-live="polite">
+        <div><dt>Тёплых контактов в день</dt><dd id="kpi-contacts"></dd><dd class="note" id="kpi-contacts-note"></dd></div>
+        <div><dt>Горячих заявок в день</dt><dd id="kpi-hot"></dd><dd class="note" id="kpi-hot-note"></dd></div>
+        <div><dt>Контактов на одну горячую заявку</dt><dd id="kpi-ratio"></dd><dd class="note">чем меньше, тем теплее поток</dd></div>
+        <div><dt>Полезной работы в день</dt><dd id="kpi-hours"></dd><dd class="note" id="kpi-hours-note"></dd></div>
+      </dl>
+      <h3>Новых тёплых контактов в день</h3>
+      <div class="bars" id="flow-chart"></div>
+      <p class="takeaway">Запуск обычно держит пик два дня. Горячих заявок в такой день бывает до&nbsp;86, в&nbsp;августе обычно&nbsp;18.</p>
+    </section>
+
+    <section class="wrap" aria-labelledby="team-title">
+      <h2 id="team-title">Рабочих часов хватает, скорости нет</h2>
+      <div class="two">
+        <div>
+          <h3>Часов в день на всю смену</h3>
+          <div class="bars">
+            <div class="bar"><span>Нужно</span><div class="track"><i style="width:84.2%"></i></div><b>48&nbsp;ч</b></div>
+            <div class="bar on"><span>Есть сейчас</span><div class="track"><i style="width:100%"></i></div><b>57&nbsp;ч</b></div>
+          </div>
+          <p>В смене в среднем 9,2 менеджера из 12, у каждого 6,2&nbsp;часа зафиксированной активности.</p>
+          <p>За день один менеджер делает 96 попыток звонка и отправляет 118 сообщений, на телефоне проводит 128&nbsp;минут вместе с гудками.</p>
+        </div>
+        <div>
+          <h3>Когда клиент получает ответ</h3>
+          <div class="split" role="img" aria-label="6 % за 15 минут, ещё 28 % в пределах 3 рабочих часов, 66 % позже">
+            <i style="flex:6"></i><i style="flex:28"></i><i style="flex:66"></i>
+          </div>
+          <ul class="legend">
+            <li><b>6&nbsp;%</b> за 15 минут</li>
+            <li><b>28&nbsp;%</b> позже, но в пределах 3 рабочих часов</li>
+            <li><b>66&nbsp;%</b> ещё позже</li>
+          </ul>
+          <p>На 65&nbsp;% входящих сообщений сначала отвечает только автоматика. Человек подключается позже или не подключается совсем.</p>
+        </div>
+      </div>
+      <p class="takeaway">Нанять больше людей недостаточно. Сначала нужно управлять тем, кто работает вечером и какую заявку берёт первой.</p>
+    </section>
+
+    <section class="wrap" aria-labelledby="funnel-title">
+      <div class="section-head">
+        <h2 id="funnel-title">Горячие заявки оплачивают в&nbsp;6&nbsp;раз чаще</h2>
+        <fieldset class="switch" id="funnel">
+          <legend>Воронка</legend>
+          <label><input type="radio" name="funnel" value="warm" checked><span>Тёплые контакты</span></label>
+          <label><input type="radio" name="funnel" value="hot"><span>Горячие заявки</span></label>
+        </fieldset>
+      </div>
+      <ol class="funnel" id="funnel-chart" aria-live="polite"></ol>
+      <p class="takeaway" id="funnel-note"></p>
+    </section>
+
+    <section class="wrap" aria-labelledby="shift-title">
+      <h2 id="shift-title">Сколько менеджеров ставить в смену</h2>
+      <div class="sim">
+        <div class="controls">
+          <fieldset class="switch" id="day">
+            <legend>Какой день</legend>
+            <label><input type="radio" name="day" value="176" checked><span>Обычный</span></label>
+            <label><input type="radio" name="day" value="420"><span>Запуск</span></label>
+            <label><input type="radio" name="day" value="690"><span>Пик запуска</span></label>
+          </fieldset>
+          <label class="slider" for="managers">Менеджеров в смене <output id="managers-out" for="managers"></output></label>
+          <input type="range" id="managers" min="4" max="28" value="8">
+          <div class="range-ends" aria-hidden="true"><span>4</span><span>28</span></div>
+          <p id="day-note"></p>
+        </div>
+        <div class="result" id="result" aria-live="polite">
+          <p class="status" id="status"></p>
+          <p class="per-person"><strong id="per-person"></strong> полезной работы на&nbsp;менеджера при норме 7&nbsp;ч</p>
+          <div class="columns" id="columns" aria-hidden="true"></div>
+          <p id="evening"></p>
+          <p id="staff"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="staff-title">
+      <h2 id="staff-title">Почему именно 12 человек</h2>
+      <ol class="steps">
+        <li><strong>7</strong><h3>в смене минимум</h3><p>48&nbsp;ч работы ÷ 7&nbsp;ч на человека = 6,9. Это расчётная потребность.</p></li>
+        <li><strong>10</strong><h3>базовый штат при 5/2</h3><p>7 человек × 7 дней ÷ 5 смен = 9,8. Запаса на отпуска и болезни нет.</p></li>
+        <li class="final"><strong>12</strong><h3>штат с резервом</h3><p>Вечером нужно 8 человек одновременно: 8 × 7 ÷ 5 = 11,2. Если двое отсутствуют, 7 в смене всё равно набирается.</p></li>
+      </ol>
+      <p>В исходных данных указаны и 6 смен в неделю, и график 5/2. При 6 сменах хватило бы 9 человек, но здесь взят 5/2: он требует больше людей и не занижает бюджет.</p>
+      <button class="button" type="button" data-open-plan>Показать рекомендацию</button>
+    </section>
+  </main>
+
+  <footer class="wrap">Данные вымышленные. Трудозатраты для июня, июля и запусков оценены пропорционально числу контактов: 48&nbsp;ч на 176 контактов.</footer>
+
+  <dialog id="plan" aria-labelledby="plan-title">
+    <form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
+    <h2 id="plan-title">Переходить поэтапно, за три месяца</h2>
+    <p>Свой отдел нужен ради скорости вечером и порядка в очереди. По размеру он равен нынешней команде подрядчика: 12 человек.</p>
+    <ol class="plan">
+      <li><b>Месяц 1. Пилот.</b> 5 своих менеджеров, по 3 в смене вечером. Берут все горячие заявки, остальное ведёт подрядчик.</li>
+      <li><b>Месяц 2. Обычный поток.</b> Расширяемся до 10 человек, 7 в смене. Подрядчик страхует.</li>
+      <li><b>Месяц 3. Полный штат.</b> 12 человек, 8 в смене. Подрядчик остаётся только на запуски.</li>
+    </ol>
+    <h3>Когда идти дальше пилота</h3>
+    <p>Горячая заявка вечером получает ответ человека за 15&nbsp;минут, а медиана первого касания у своей команды меньше часа. Если за месяц этого нет, найм останавливаем и разбираем причины.</p>
+    <h3>Что делать в дни запуска</h3>
+    <p>На два дня выводим всех 12. Они закроют 84 из 115 нужных часов, поэтому у подрядчика берём ещё 5 человек, а на пик в 690 контактов 15. Горячие заявки идут первыми. Вечером очередь всё равно будет, поэтому часть тёплых контактов переходит на следующее утро.</p>
+    <h3>Что проверить до найма</h3>
+    <ul>
+      <li>Стоимость своей команды и подрядчика: в данных её нет.</li>
+      <li>Почасовое расписание подрядчика. Нехватка людей вечером следует из задержек и времени обращений, но самого графика в данных нет.</li>
+      <li>Руководителя отдела: он нужен сверх 12 менеджеров.</li>
+    </ul>
+  </dialog>
+</body>
+</html>
